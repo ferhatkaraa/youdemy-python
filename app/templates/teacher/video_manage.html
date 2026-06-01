@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card bg-black border-secondary shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="card-title mb-4">Video Ekle</h2>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            {{ form.title.label(class_='form-label') }}
+            {{ form.title(class_='form-control bg-dark text-light border-secondary') }}
+          </div>
+          <div class="mb-3">
+            {{ form.youtube_url.label(class_='form-label') }}
+            {{ form.youtube_url(class_='form-control bg-dark text-light border-secondary') }}
+          </div>
+          <div class="mb-3">
+            {{ form.section_id.label(class_='form-label') }}
+            {{ form.section_id(class_='form-select bg-dark text-light border-secondary') }}
+          </div>
+          <div class="mb-3">
+            {{ form.order.label(class_='form-label') }}
+            {{ form.order(class_='form-control bg-dark text-light border-secondary') }}
+          </div>
+          <div class="mb-3">
+            {{ form.duration_sec.label(class_='form-label') }}
+            {{ form.duration_sec(class_='form-control bg-dark text-light border-secondary') }}
+          </div>
+          <div class="d-grid">
+            {{ form.submit(class_='btn btn-primary btn-lg') }}
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="card bg-black border-secondary shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title mb-3">Mevcut Videolar</h3>
+        {% if videos %}
+          <div class="list-group">
+            {% for video in videos %}
+              <div class="list-group-item bg-dark border-secondary d-flex flex-column flex-sm-row justify-content-between align-items-start gap-3">
+                <div>
+                  <h6 class="mb-1">{{ video.order }}. {{ video.title }}</h6>
+                  <p class="mb-1 text-muted">{{ video.youtube_url }}</p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a href="{{ url_for('student.watch', video_id=video.id) }}" class="btn btn-sm btn-primary">İzle</a>
+                  <a href="{{ url_for('teacher.toggle_video_visibility', video_id=video.id) }}" class="btn btn-sm btn-outline-light">{{ 'Gizle' if video.is_visible else 'Görüntüle' }}</a>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-secondary">Henüz video eklenmemiş.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

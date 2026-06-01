@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row gy-4">
+  <div class="col-lg-8">
+    <div class="card bg-black border-secondary shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title">{{ video.title }}</h3>
+        <div class="ratio ratio-16x9 mb-4">
+          <iframe src="https://www.youtube.com/embed/{{ video.youtube_id }}" title="{{ video.title }}" allowfullscreen></iframe>
+        </div>
+        <p class="text-muted">{{ video.duration_sec and 'Süre: ' ~ video.duration_sec ~ ' sn' or 'Süre bilgisi yok.' }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card bg-black border-secondary shadow-sm p-3">
+      <h5>İlerleme</h5>
+      {% if progress %}
+        <div class="progress mb-3">
+          <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: {{ progress.completed_percent }}%">{{ progress.completed_percent }}%</div>
+        </div>
+      {% else %}
+        <div class="alert alert-secondary">Bu video için ilerleme kaydınız bulunmuyor.</div>
+      {% endif %}
+      <p class="mb-0"><strong>Ders:</strong> {{ video.course.title }}</p>
+      <p class="mb-0"><strong>Konu:</strong> {{ video.section.title if video.section else 'Genel' }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

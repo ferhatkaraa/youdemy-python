@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card bg-black border-secondary mb-4">
+      <div class="card-body">
+        <h3 class="card-title">{{ course.title }}</h3>
+        <p class="text-muted">{{ course.description }}</p>
+        <p class="mb-2"><strong>Öğretmen:</strong> {{ course.teacher.username }}</p>
+        <p class="mb-2"><strong>İlerleme:</strong> {{ pct }}%</p>
+      </div>
+    </div>
+    {% set any_videos = false %}
+    {% for section in sections %}
+      <div class="card bg-black border-secondary mb-3">
+        <div class="card-body">
+          <h5>{{ section.order }}. {{ section.title }}</h5>
+          {% set ns = namespace(found=False) %}
+          <ul class="list-group list-group-flush mt-3">
+            {% for v in videos %}
+              {% if v.section_id == section.id %}
+                {% set ns.found = True %}
+                {% set any_videos = true %}
+                <li class="list-group-item bg-dark border-secondary d-flex justify-content-between align-items-center">
+                  <div>
+                    <strong>{{ v.order }}. {{ v.title }}</strong>
+                    <div class="text-muted small">{{ v.duration_sec and v.duration_sec ~ ' sn' or '' }}</div>
+                  </div>
+                  <a href="{{ url_for('student.watch', video_id=v.id) }}" class="btn btn-sm btn-primary">İzle</a>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+          {% if not ns.found %}
+            <div class="alert alert-secondary">Bu bölümde video yok.</div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+    {% if unsectioned_videos %}
+      <div class="card bg-black border-secondary mb-3">
+        <div class="card-body">
+          <h5>Bölümlendirilmemiş Videolar</h5>
+          <ul class="list-group list-group-flush mt-3">
+            {% for v in unsectioned_videos %}
+              {% set any_videos = true %}
+              <li class="list-group-item bg-dark border-secondary d-flex justify-content-between align-items-center">
+                <div>
+                  <strong>{{ v.order }}. {{ v.title }}</strong>
+                  <div class="text-muted small">{{ v.duration_sec and v.duration_sec ~ ' sn' or '' }}</div>
+                </div>
+                <a href="{{ url_for('student.watch', video_id=v.id) }}" class="btn btn-sm btn-primary">İzle</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+    {% if not any_videos %}
+      <div class="alert alert-secondary">Bu derste şu anda gösterilecek video yok.</div>
+    {% endif %}
+  </div>
+  <div class="col-lg-4">
+    <div class="card bg-black border-secondary p-3">
+      <h5>Hesap</h5>
+      <p class="mb-2"><strong>Satın alma tarihi:</strong> {{ enrollment.enrolled_at.strftime('%Y-%m-%d') }}</p>
+      {% if enrollment.price_paid and not enrollment.refunded %}
+        <form method="post" action="{{ url_for('student.refund', enrollment_id=enrollment.id) }}">
+          <button class="btn btn-warning">İade İste</button>
+        </form>
+      {% elif enrollment.refunded %}
+        <div class="alert alert-secondary">Bu ders iade edilmiş.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

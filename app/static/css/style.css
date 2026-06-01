@@ -1,0 +1,97 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1016;
+  --surface: #111820;
+  --surface-strong: #181f29;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f5f7fb;
+  --muted: #99a2b4;
+  --accent: #4f80ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: radial-gradient(circle at top, rgba(79,128,255,0.18), transparent 35%),
+              linear-gradient(180deg, #05080d 0%, #0b1016 100%);
+}
+
+a {
+  color: #86a9ff;
+}
+
+a:hover {
+  color: #c6d4ff;
+}
+
+.card,
+.table,
+.alert,
+.btn,
+.form-control,
+.form-select,
+.navbar,
+.dropdown-menu {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+.navbar-brand,
+.nav-link,
+.btn,
+.card-title,
+.card-text,
+.text-muted,
+.form-label {
+  color: var(--text) !important;
+}
+
+.hero {
+  background: rgba(17, 24, 39, 0.80);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover,
+.btn-outline-light:hover {
+  opacity: 0.95;
+}
+
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.form-control,
+.form-select {
+  color: var(--text);
+  background-color: rgba(15, 23, 42, 0.95);
+}
+
+.toast {
+  opacity: 0.98;
+}
+
+.table-dark {
+  background-color: var(--surface-strong);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgba(255,255,255,0.03);
+}
+
+img {
+  max-width: 100%;
+}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card bg-black border-secondary shadow-sm">
+  <div class="card-body">
+    <h2 class="card-title mb-4">Dersler</h2>
+    {% if courses %}
+      <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Başlık</th>
+              <th>Öğretmen</th>
+              <th>Durum</th>
+              <th>Ücret</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for course in courses %}
+            <tr>
+              <td>{{ course.title }}</td>
+              <td>{{ course.teacher.username }}</td>
+              <td>{{ course.status }}</td>
+              <td>{{ course.price or 'Ücretsiz' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-secondary">Henüz ders bulunmuyor.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h2 class="fw-bold mb-4">Bildirimler</h2>
+    {% if notifs %}
+      <div class="list-group">
+        {% for item in notifs %}
+          <div class="list-group-item bg-dark border-secondary">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-bold">{{ item.notification.teacher.username if item.notification and item.notification.teacher else 'Öğretmen' }}</div>
+                <div class="text-muted small">{{ item.notification.message }}</div>
+              </div>
+              <div class="text-muted small">{{ item.notification.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-secondary">Henüz bildirim yok.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

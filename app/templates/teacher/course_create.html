@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card bg-black border-secondary shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title mb-4">Ders Oluştur</h2>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            {{ form.title.label(class_='form-label') }}
+            {{ form.title(class_='form-control bg-dark text-light border-secondary') }}
+          </div>
+          <div class="mb-3">
+            {{ form.description.label(class_='form-label') }}
+            {{ form.description(class_='form-control bg-dark text-light border-secondary') }}
+          </div>
+          <div class="mb-3">
+            {{ form.thumbnail_url.label(class_='form-label') }}
+            {{ form.thumbnail_url(class_='form-control bg-dark text-light border-secondary') }}
+          </div>
+          <div class="mb-3 form-check">
+            {{ form.is_paid(class_='form-check-input') }}
+            {{ form.is_paid.label(class_='form-check-label') }}
+          </div>
+          <div class="mb-3">
+            {{ form.price.label(class_='form-label') }}
+            {{ form.price(class_='form-control bg-dark text-light border-secondary') }}
+          </div>
+          <div class="d-grid">
+            {{ form.submit(class_='btn btn-primary btn-lg') }}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

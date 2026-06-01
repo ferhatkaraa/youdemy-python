@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card bg-black border-secondary shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title mb-4">Giriş Yap</h2>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            {{ form.email.label(class_='form-label') }}
+            {{ form.email(class_='form-control bg-dark text-light border-secondary') }}
+            <div class="form-text text-muted">Email veya kullanıcı adı ile giriş yapabilirsiniz.</div>
+          </div>
+          <div class="mb-3">
+            {{ form.password.label(class_='form-label') }}
+            {{ form.password(class_='form-control bg-dark text-light border-secondary') }}
+          </div>
+          <div class="mb-3 form-check">
+            {{ form.remember(class_='form-check-input') }}
+            {{ form.remember.label(class_='form-check-label') }}
+          </div>
+          <div class="d-grid gap-2">
+            {{ form.submit(class_='btn btn-primary btn-lg') }}
+          </div>
+        </form>
+        {% if google_enabled %}
+        <div class="mt-3 text-center">
+          <a href="{{ url_for('auth.google_login') }}" class="btn btn-outline-light">Google ile Giriş</a>
+        </div>
+        {% else %}
+        <div class="mt-3 text-center text-muted small">Google OAuth şu anda yapılandırılmamış.</div>
+        {% endif %}
+        <div class="mt-3 text-muted">Hesabın yok mu? <a href="{{ url_for('auth.register') }}">Kayıt ol</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

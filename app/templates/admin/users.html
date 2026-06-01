@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card bg-black border-secondary shadow-sm">
+  <div class="card-body">
+    <h2 class="card-title mb-4">Kullanıcılar</h2>
+    {% if users %}
+      <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Kullanıcı</th>
+              <th>Email</th>
+              <th>Rol</th>
+              <th>Onay</th>
+              <th>Ban</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+              <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role }}</td>
+                <td>{{ 'Evet' if user.is_approved else 'Hayır' }}</td>
+                <td>{{ 'Evet' if user.is_banned else 'Hayır' }}</td>
+                <td>
+                  {% if user.role == 'teacher' and not user.is_approved %}
+                  <a href="{{ url_for('admin.approve_user', user_id=user.id) }}" class="btn btn-sm btn-success me-1">Onayla</a>
+                  {% endif %}
+                  <a href="{{ url_for('admin.ban_user', user_id=user.id) }}" class="btn btn-sm btn-warning">{{ 'Ban Kaldır' if user.is_banned else 'Banla' }}</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-secondary">Henüz kullanıcı bulunmuyor.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
